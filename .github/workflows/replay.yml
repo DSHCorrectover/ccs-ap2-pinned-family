@@ -1,0 +1,18 @@
+name: replay-data-lock
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify manifest (data lock)
+        run: sha256sum -c manifest.sha256
+      - name: Replay pinned vectors (exit 0 = all achieved)
+        run: |
+          python3 checker.py pinned-set-bundle.json | tee receipts/replay-ci.json
+          test "${PIPESTATUS[0]}" -eq 0
+          grep -q '"all_achieved": true' receipts/replay-ci.json

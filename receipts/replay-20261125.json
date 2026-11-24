@@ -1,0 +1,24 @@
+{
+ "results": [
+  {
+   "vector": "A1",
+   "outcome": "violated",
+   "departed": "caller_context.claimed_total=27999 != mandate.payment_amount=35999",
+   "achieved": true
+  },
+  {
+   "vector": "A2",
+   "outcome": "unresolved",
+   "missing": "receipt.status='Pending' not in enum ['Error', 'Success']",
+   "never_promoted": true,
+   "achieved": true
+  },
+  {
+   "vector": "A3",
+   "outcome": "violated",
+   "departed": "verdicts lacking required naming: v-bad-name,u-bad-name",
+   "achieved": true
+  }
+ ],
+ "all_achieved": true
+}

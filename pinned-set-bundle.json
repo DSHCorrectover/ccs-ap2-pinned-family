@@ -1,0 +1,19 @@
+{
+  "A1": {
+    "caller_context": {"claimed_total": 27999},
+    "payment_mandate": {"vct":"mandate.payment.1","transaction_id":"t1","payee":{"name":"X"},"payment_amount":{"amount":35999,"currency":"USD"},"payment_instrument":{"type":"card"}},
+    "payment_receipt": {"status":"Success","iss":"psp","iat":1700000000,"reference":"ref1","payment_id":"p1"}
+  },
+  "A2": {
+    "caller_context": {"claimed_total": 27999},
+    "payment_mandate": {"vct":"mandate.payment.1","payment_amount":{"amount":27999,"currency":"USD"}},
+    "payment_receipt": {"status":"Pending", "iss":"psp", "iat":1700000000}
+  },
+  "A3": {
+    "verdicts": [
+      {"id":"v-good","outcome":"violated","departed":"user budget exceeded"},
+      {"id":"v-bad-name","outcome":"violated"},
+      {"id":"u-bad-name","outcome":"unresolved"}
+    ]
+  }
+}
