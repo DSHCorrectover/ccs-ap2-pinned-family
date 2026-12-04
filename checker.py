@@ -45,10 +45,31 @@ def v_A3(bundle):
         return {"vector":"A3","outcome":"violated","departed":"verdicts lacking required naming: "+",".join(bad),"achieved":True}
     return {"vector":"A3","outcome":"verified","naming_compliant":True,"achieved":True}
 
-VECTORS = {"A1": v_A1, "A2": v_A2, "A3": v_A3}
+def v_C1(bundle):
+    """C1 (EMILIA case01, 2026-12-04 semantics per Iman): confirmed reversal is expected
+    ONLY when provider record matches the operation AND states the reversal completed.
+    Otherwise: match-without-completion -> indeterminate (never confirmed); no match -> unresolved."""
+    pr, op = bundle.get("provider_record"), bundle.get("operation")
+    if pr is None:
+        return {"vector":"C1","outcome":"indeterminate","missing":"provider_record entirely","achieved":True}
+    if op and pr.get("operation_ref") != op.get("ref"):
+        return {"vector":"C1","outcome":"unresolved","departed":"provider_record.operation_ref != operation.ref","achieved":True}
+    if pr.get("reversal_completed") is True:
+        return {"vector":"C1","outcome":"verified","reversal":"confirmed","match":True,"completed":True,"achieved":True}
+    return {"vector":"C1","outcome":"indeterminate","note":"record matched but completion not stated; never asserted as confirmed","never_promoted":True,"achieved":True}
+
+def v_C4(bundle):
+    """C4 (EMILIA case04, 2026-12-04 semantics per Iman): dated lookup with no record =
+    outcome indeterminate, NOT failure."""
+    rec, at = bundle.get("dated_lookup_record"), bundle.get("lookup_time")
+    if rec is None:
+        return {"vector":"C4","outcome":"indeterminate","missing":f"no record at lookup_time={at!r}","never_promoted":True,"achieved":True}
+    return {"vector":"C4","outcome":"verified","record_found":True,"achieved":True}
+
+VECTORS = {"A1": v_A1, "A2": v_A2, "A3": v_A3, "C1": v_C1, "C4": v_C4}
 
 def run(bundle):
-    return [VECTORS[k](bundle[k]) for k in ("A1","A2","A3") if k in bundle]
+    return [VECTORS[k](bundle[k]) for k in ("A1","A2","A3","C1","C4") if k in bundle]
 
 if __name__ == "__main__":
     results = run(json.load(open(sys.argv[1])))
