@@ -1,0 +1,11 @@
+{
+  "run": "replay-20261205",
+  "bundle_sha256_pinned_in": "manifest.sha256",
+  "commit": "3bc0b1a",
+  "checker": "checker.py (repo, unmodified)",
+  "vectors": ["A1", "A2", "A3", "C1", "C4"],
+  "all_achieved": true,
+  "exit_code": 0,
+  "cross_checker_note": "Independent read by Emilia (Iman, 2026-12-05 03:37 UTC): C1 shows completed reversal, C4 shows dated lookup with no record - matches our C1/C4 verdicts verbatim",
+  "generated_utc": "2026-12-05T04:04:37Z"
+}
