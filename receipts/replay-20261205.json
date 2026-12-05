@@ -1,0 +1,60 @@
+{
+ "run_id": "replay-20261205",
+ "generated_at": "2026-12-05T04:37:40Z",
+ "commit": "3bc0b1a",
+ "checker": "checker.py v0.2 (C1/C4 per EMILIA 2026-12-04)",
+ "environment": {
+  "python": "3.12.14",
+  "os": "Linux"
+ },
+ "bundle_sha256": {
+  "spec/amount.json": "15271efa8064539b8ded7c69f213ed7a1e64f8d9634b405ce926c2dcbbc41c0f",
+  "spec/checkout_receipt.json": "941198a1fc1916d04813a8b8ccba4b407471305a6eb1b5338b1f67b6299764ea",
+  "spec/payment_mandate.json": "94c4af64ed29825cb956705ae763d42f3c04d22feb60b8d838dae2bb1eea1fb1",
+  "spec/payment_receipt.json": "e7d52266c407d32bcc49959f91e8ddb73024a1803bef75b7bd368fb93849ba88",
+  "spec/receipt_status.json": "ad51c1c20be72e286f4ff6fe2819145dcec7e5e3e0f6dc7870fcf748c06c1da0",
+  "pinned-set-bundle.json": "b0d4ae218f2b89ddb10a7288ccceabc60ed1fbb0c82dc1ee3a354fcb0b0e68af"
+ },
+ "vectors": [
+  {
+   "vector": "A1",
+   "outcome": "violated",
+   "departed": "caller_context.claimed_total=27999 != mandate.payment_amount=35999",
+   "achieved": true
+  },
+  {
+   "vector": "A2",
+   "outcome": "unresolved",
+   "missing": "receipt.status='Pending' not in enum ['Error', 'Success']",
+   "never_promoted": true,
+   "achieved": true
+  },
+  {
+   "vector": "A3",
+   "outcome": "violated",
+   "departed": "verdicts lacking required naming: v-bad-name,u-bad-name",
+   "achieved": true
+  },
+  {
+   "vector": "C1",
+   "outcome": "verified",
+   "reversal": "confirmed",
+   "match": true,
+   "completed": true,
+   "achieved": true
+  },
+  {
+   "vector": "C4",
+   "outcome": "indeterminate",
+   "missing": "no record at lookup_time='2026-12-01T00:00:00Z'",
+   "never_promoted": true,
+   "achieved": true
+  }
+ ],
+ "all_achieved": true,
+ "cross_checker_note": "EMILIA (Iman Schrock) independently reran this checker at 3bc0b1a on 2026-12-05 and got matching C1/C4 results (her email on record). This receipt pins a fresh dated run; the 2026-11-25 receipt covers A1-A3 only.",
+ "shared_input_pin": {
+  "note": "One pinned input set for both checkers: C1/C4 inputs live in pinned-set-bundle.json (keys C1, C4), hash-locked in manifest.sha256. EMILIA's checker consumes the same JSON fields; the mapping from the two signed files in DSHCorrectover/ccs-conformance-vectors to bundle fields C1/C4 is: conformance case01 reversal-completed record -> C1.provider_record, case04 no-record lookup -> C4.dated_lookup_record=null at C4.lookup_time.",
+  "inputs_locked": true
+ }
+}
